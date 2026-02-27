@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>THIVI Shopping</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <h2>🛒 THIVI Shopping</h2>
+  <input type="text" id="search" placeholder="Search products...">
+</div>
+
+<div class="filters">
+  <select id="categoryFilter">
+    <option value="">All Categories</option>
+    <option value="electronics">Electronics</option>
+    <option value="fashion">Fashion</option>
+    <option value="medical">Medical</option>
+    <option value="tools">Tools</option>
+    <option value="food">Food</option>
+    <option value="accessories">Accessories</option>
+  </select>
+
+  <input type="number" id="minPrice" placeholder="Min Price">
+  <input type="number" id="maxPrice" placeholder="Max Price">
+
+  <select id="ratingFilter">
+    <option value="">All Ratings</option>
+    <option value="4">4★ & above</option>
+    <option value="3">3★ & above</option>
+  </select>
+
+  <button onclick="loadProducts()">Apply Filters</button>
+</div>
+
+<div class="products" id="productList"></div>
+
+<script src="js/products.js"></script>
+</body>
+</html>

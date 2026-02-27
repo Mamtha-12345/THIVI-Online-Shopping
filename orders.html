@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Order Tracking - THIVI Shopping</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <h2>🛒 THIVI Shopping</h2>
+  <a href="index.html" style="color:white;">Home</a>
+</div>
+
+<div style="padding:20px; text-align:center;">
+  <h2>Track Your Order</h2>
+  <input type="text" id="trackingId" placeholder="Enter Tracking ID">
+  <button onclick="trackOrder()">Track</button>
+  <div id="trackingResult"></div>
+</div>
+
+<script>
+async function trackOrder() {
+  const id = document.getElementById("trackingId").value;
+  if (!id) return alert("Enter Tracking ID");
+  const res = await fetch(`http://localhost:5000/api/orders/track/${id}`);
+  const order = await res.json();
+  if (order._id) {
+    document.getElementById("trackingResult").innerHTML = `
+      <p>Status: ${order.status}</p>
+      <p>Tracking ID: ${order.trackingId}</p>
+    `;
+  } else {
+    document.getElementById("trackingResult").innerHTML = "<p>Order not found.</p>";
+  }
+}
+</script>
+</body>
+</html>
